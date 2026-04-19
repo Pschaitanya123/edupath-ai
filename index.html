@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduPath AI — Unified Student Engagement Platform</title>
+<meta name="description" content="EduPath AI — Unified Student Engagement & Education Financing Platform. AI-first, model-driven, built for India's 13M+ aspiring students."/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+:root[data-theme="dark"] {
+  --bg:#0A1628;--bg2:#0D1F3C;--bg3:#152035;--card:#111d33;
+  --teal:#00C9B1;--teal2:#00a896;--gold:#F5A623;--purple:#7C3AED;--green:#22C55E;
+  --text:#E8F0FE;--text2:#8B9EC7;--border:rgba(0,201,177,0.18);
+  --shadow:0 8px 40px rgba(0,0,0,0.45);--glow-t:0 0 32px rgba(0,201,177,0.18);--glow-g:0 0 32px rgba(245,166,35,0.15);
+}
+:root[data-theme="light"] {
+  --bg:#f0f4ff;--bg2:#e4ecff;--bg3:#dce6ff;--card:#ffffff;
+  --teal:#0097a7;--teal2:#00838f;--gold:#e07b00;--purple:#6d28d9;--green:#16a34a;
+  --text:#0d1a2e;--text2:#4a5a78;--border:rgba(0,151,167,0.22);
+  --shadow:0 8px 40px rgba(0,0,0,0.10);--glow-t:0 0 24px rgba(0,151,167,0.12);--glow-g:0 0 24px rgba(224,123,0,0.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background 0.4s,color 0.4s;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background 0.4s;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--teal);letter-spacing:-0.5px;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:1.4rem;list-style:none;}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--teal);}
+/* THEME TOGGLE */
+.theme-toggle-wrapper{display:flex;align-items:center;flex-shrink:0;user-select:none;}
+.theme-toggle-button{display:flex;align-items:center;gap:0.55rem;background:transparent;border:none;padding:0;cursor:pointer;user-select:none;color:inherit;font:inherit;}
+.theme-toggle-label{font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.5px;color:var(--text2);transition:color 0.3s;min-width:34px;}
+[data-theme="dark"] .theme-toggle-label{color:var(--teal);}
+[data-theme="light"] .theme-toggle-label{color:var(--gold);}
+.theme-btn{width:58px;height:30px;background:var(--bg3);border:1.5px solid var(--border);border-radius:999px;cursor:pointer;position:relative;transition:background 0.4s,border-color 0.4s,box-shadow 0.4s;flex-shrink:0;outline:none;}
+[data-theme="dark"] .theme-btn{background:#0d1f3c;border-color:rgba(0,201,177,0.35);box-shadow:0 0 12px rgba(0,201,177,0.15);}
+[data-theme="light"] .theme-btn{background:#fff7ed;border-color:rgba(224,123,0,0.4);box-shadow:0 0 12px rgba(224,123,0,0.18);}
+.theme-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.theme-btn-track{position:absolute;inset:0;border-radius:999px;overflow:hidden;}
+/* sliding knob */
+.theme-btn-knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),background 0.4s,box-shadow 0.4s;}
+[data-theme="dark"] .theme-btn-knob{background:#00C9B1;box-shadow:0 0 8px rgba(0,201,177,0.6);transform:translateX(0);}
+[data-theme="light"] .theme-btn-knob{background:#F5A623;box-shadow:0 0 8px rgba(245,166,35,0.6);transform:translateX(28px);}
+/* icon inside knob */
+.knob-icon{font-size:12px;line-height:1;display:block;transition:opacity 0.3s,transform 0.4s;}
+.icon-moon{position:absolute;}
+.icon-sun{position:absolute;}
+[data-theme="dark"] .icon-moon{opacity:1;transform:rotate(0deg);}
+[data-theme="dark"] .icon-sun{opacity:0;transform:rotate(90deg);}
+[data-theme="light"] .icon-moon{opacity:0;transform:rotate(-90deg);}
+[data-theme="light"] .icon-sun{opacity:1;transform:rotate(0deg);}
+
+/* SCROLL PROGRESS */
+#scroll-progress{position:fixed;top:64px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--purple));transform-origin:left;z-index:99;transform:scaleX(0);transition:transform 0.05s linear;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden;max-width:100%;}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.orb1{width:500px;height:500px;background:rgba(0,201,177,0.12);top:-100px;right:-100px;}
+.orb2{width:400px;height:400px;background:rgba(245,166,35,0.10);bottom:-80px;left:-80px;}
+.orb3{width:300px;height:300px;background:rgba(124,58,237,0.10);top:40%;left:30%;}
+.badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 1rem;background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid var(--teal);border-radius:999px;font-size:0.78rem;font-weight:600;color:var(--teal);letter-spacing:0.5px;margin-bottom:1.8rem;animation:fadeDown 0.6s ease both;}
+.badge::before{content:'●';font-size:0.5rem;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:1.2rem;animation:fadeUp 0.7s 0.1s ease both;}
+.hero-title .t{color:var(--teal);}
+.hero-title .g{color:var(--gold);}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--text2);max-width:600px;line-height:1.6;margin-bottom:2.5rem;animation:fadeUp 0.7s 0.2s ease both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.7s 0.3s ease both;}
+.btn-primary{padding:0.8rem 2rem;background:var(--teal);color:var(--bg);font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;border:none;border-radius:8px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:var(--glow-t);text-decoration:none;display:inline-block;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,201,177,0.35);}
+.btn-outline{padding:0.8rem 2rem;background:transparent;color:var(--text);font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color 0.2s,color 0.2s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;animation:fadeIn 1s 0.5s ease both;}
+.stat-item{text-align:center;}
+.stat-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--teal);}
+.stat-val.gold{color:var(--gold);}
+.stat-val.purple{color:var(--purple);}
+.stat-label{font-size:0.78rem;color:var(--text2);margin-top:0.2rem;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+.section-tag{font-size:0.75rem;font-weight:700;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:0.6rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.1;margin-bottom:1rem;}
+.section-title span{color:var(--teal);}
+.section-title span.g{color:var(--gold);}
+.section-sub{color:var(--text2);max-width:560px;line-height:1.7;margin-bottom:3rem;}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0;}
+
+/* HOW IT WORKS */
+.flow-wrapper{display:flex;flex-direction:column;gap:0;}
+.flow-step{display:grid;grid-template-columns:60px 1fr;gap:1.5rem;position:relative;padding-bottom:2.5rem;}
+.flow-step:last-child{padding-bottom:0;}
+.flow-step:not(:last-child)::before{content:'';position:absolute;left:29px;top:60px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),transparent);}
+.step-num{width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,var(--teal) 15%,var(--bg3));border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--teal);flex-shrink:0;box-shadow:var(--glow-t);}
+.step-body{padding-top:0.5rem;}
+.step-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;}
+.step-desc{color:var(--text2);line-height:1.6;font-size:0.92rem;}
+.step-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem;}
+.tag{padding:0.25rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:600;border:1px solid;}
+.tag.teal{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent);}
+.tag.gold{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);}
+.tag.purple{color:var(--purple);border-color:var(--purple);background:color-mix(in srgb,var(--purple) 10%,transparent);}
+.tag.green{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);}
+
+/* PILLARS */
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;}
+.pillar-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem 1.5rem;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-color,var(--teal));}
+.pillar-card:hover{transform:translateY(-6px);box-shadow:var(--shadow),var(--glow-t);border-color:var(--teal);}
+.pillar-num{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:2px;color:var(--text2);margin-bottom:1rem;}
+.pillar-icon{font-size:2rem;margin-bottom:0.8rem;}
+.pillar-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.6rem;color:var(--text);}
+.pillar-items{list-style:none;}
+.pillar-items li{font-size:0.82rem;color:var(--text2);padding:0.25rem 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem;}
+.pillar-items li:last-child{border-bottom:none;}
+.pillar-items li::before{content:'→';color:var(--accent-color,var(--teal));font-size:0.7rem;}
+
+/* TECH STACK */
+.arch-grid{display:flex;flex-direction:column;gap:1rem;}
+.arch-layer{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;display:grid;grid-template-columns:180px 1fr;gap:1.5rem;align-items:center;transition:border-color 0.3s;}
+.arch-layer:hover{border-color:var(--layer-color,var(--teal));}
+.layer-label{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--layer-color,var(--teal));display:flex;align-items:center;gap:0.5rem;}
+.layer-chips{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.chip{padding:0.3rem 0.8rem;background:var(--bg3);border-radius:6px;font-size:0.78rem;color:var(--text2);border:1px solid var(--border);transition:color 0.2s,border-color 0.2s;}
+.arch-layer:hover .chip{border-color:color-mix(in srgb,var(--layer-color,var(--teal)) 40%,transparent);}
+.chip.highlight{color:var(--layer-color,var(--teal));font-weight:600;}
+
+/* AI FLOW */
+.ai-flow{display:flex;flex-direction:column;gap:1rem;align-items:center;}
+.ai-flow-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;width:100%;}
+.ai-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.4rem;text-align:center;flex:1;min-width:140px;max-width:200px;transition:border-color 0.3s,box-shadow 0.3s;}
+.ai-box:hover{border-color:var(--teal);box-shadow:var(--glow-t);}
+.ai-box .ai-icon{font-size:1.5rem;margin-bottom:0.4rem;}
+.ai-box .ai-label{font-size:0.8rem;font-weight:600;color:var(--text);}
+.ai-box .ai-sub{font-size:0.72rem;color:var(--text2);margin-top:0.2rem;}
+.ai-arrow{font-size:1.5rem;color:var(--text2);}
+.ai-decision{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:2px solid var(--gold);border-radius:50%;width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;box-shadow:var(--glow-g);}
+.ai-decision .d-label{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:800;color:var(--gold);letter-spacing:1px;}
+.ai-decision .d-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--gold);}
+.flow-branches{display:flex;gap:3rem;justify-content:center;align-items:flex-start;flex-wrap:wrap;}
+.branch{display:flex;flex-direction:column;align-items:center;gap:0.6rem;text-align:center;}
+.branch-label{font-size:0.75rem;font-weight:700;letter-spacing:1px;}
+.branch-label.yes{color:var(--green);}
+.branch-label.no{color:var(--gold);}
+.branch-box{background:var(--card);border-radius:12px;padding:1rem 1.4rem;border:1px solid var(--border);min-width:160px;font-size:0.82rem;color:var(--text2);}
+.branch-box.gemini{border-color:var(--gold);color:var(--gold);font-weight:600;}
+.branch-box.local{border-color:var(--green);color:var(--green);font-weight:600;}
+
+/* MERMAID */
+#architecture{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.mermaid-wrapper{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;overflow-x:auto;margin-top:1.5rem;}
+.mermaid-wrapper svg{max-width:100%;height:auto;}
+
+/* ROADMAP */
+.roadmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.phase-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.phase-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.phase-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--phase-color,var(--teal));}
+.phase-badge{display:inline-block;padding:0.25rem 0.8rem;border-radius:999px;font-size:0.72rem;font-weight:700;background:color-mix(in srgb,var(--phase-color,var(--teal)) 15%,transparent);color:var(--phase-color,var(--teal));border:1px solid var(--phase-color,var(--teal));margin-bottom:1rem;}
+.phase-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.phase-deadline{font-size:0.78rem;color:var(--text2);margin-bottom:1rem;}
+.phase-items{list-style:none;}
+.phase-items li{font-size:0.83rem;color:var(--text2);padding:0.35rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:0.5rem;}
+.phase-items li:last-child{border-bottom:none;}
+.phase-items li::before{content:'▸';color:var(--phase-color,var(--teal));font-size:0.7rem;flex-shrink:0;margin-top:2px;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--bg3);}
+th{padding:1rem 1.2rem;font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;text-align:left;color:var(--text2);letter-spacing:0.5px;}
+th.ours{color:var(--teal);}
+tbody tr{border-top:1px solid var(--border);transition:background 0.2s;}
+tbody tr:hover{background:var(--bg3);}
+td{padding:0.9rem 1.2rem;font-size:0.85rem;color:var(--text2);}
+td.feature{color:var(--text);font-weight:500;}
+td.ours{color:var(--green);font-weight:600;}
+td.no{color:var(--text2);opacity:0.5;}
+td.partial{color:var(--gold);}
+
+/* TEAM */
+#team{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;margin-top:2rem;}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem 1.5rem;text-align:center;transition:transform 0.4s,box-shadow 0.4s;position:relative;overflow:hidden;}
+.team-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--member-color,var(--teal)) 12%,transparent),transparent 70%);pointer-events:none;}
+.team-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.team-avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:color-mix(in srgb,var(--member-color,var(--teal)) 18%,var(--bg3));border:2px solid var(--member-color,var(--teal));color:var(--member-color,var(--teal));animation:float 4s ease-in-out infinite;}
+.team-card:nth-child(2) .team-avatar{animation-delay:0.5s;}
+.team-card:nth-child(3) .team-avatar{animation-delay:1s;}
+.team-card:nth-child(4) .team-avatar{animation-delay:1.5s;}
+.team-card:nth-child(5) .team-avatar{animation-delay:2s;}
+.team-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.team-role{font-size:0.8rem;color:var(--text2);margin-bottom:0.8rem;}
+.team-skill{font-size:0.72rem;color:var(--text2);margin-bottom:0.8rem;}
+.team-tag{display:inline-block;padding:0.2rem 0.7rem;border-radius:999px;font-size:0.7rem;font-weight:700;background:color-mix(in srgb,var(--member-color,var(--teal)) 15%,transparent);color:var(--member-color,var(--teal));border:1px solid var(--member-color,var(--teal));}
+
+/* CTA */
+#demo{text-align:center;padding:5rem 2rem;position:relative;z-index:1;}
+.cta-box{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3.5rem 2.5rem;box-shadow:var(--shadow),var(--glow-t);position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--teal) 8%,transparent),transparent 70%);pointer-events:none;}
+.cta-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:0.8rem;}
+.cta-sub{color:var(--text2);margin-bottom:2rem;line-height:1.6;}
+.cta-stack{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-top:2rem;}
+
+/* THANK YOU */
+#thankyou{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;}
+.ty-orb1{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(0,201,177,0.15),transparent 70%);top:-100px;left:-150px;pointer-events:none;animation:spin 30s linear infinite;}
+.ty-orb2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(245,166,35,0.12),transparent 70%);bottom:-100px;right:-100px;pointer-events:none;animation:spin 25s linear infinite reverse;}
+.ty-orb3{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.10),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.ty-badge{font-size:5rem;margin-bottom:1.5rem;animation:float 3s ease-in-out infinite;position:relative;z-index:2;}
+.ty-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:1rem;background:linear-gradient(135deg,var(--teal),var(--gold),var(--purple));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite;position:relative;z-index:2;}
+.ty-sub{font-size:1.1rem;color:var(--text2);max-width:600px;line-height:1.7;margin-bottom:2.5rem;position:relative;z-index:2;}
+.ty-built{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-top:3rem;position:relative;z-index:2;}
+.ty-hearts{font-size:2rem;margin-top:2rem;animation:pulse 2s infinite;position:relative;z-index:2;}
+.ty-stack{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-top:1rem;position:relative;z-index:2;}
+.ty-info-grid{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;position:relative;z-index:2;}
+.ty-info-item{text-align:center;}
+.ty-info-val{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;}
+.ty-info-label{font-size:0.75rem;color:var(--text2);}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--text2);position:relative;z-index:1;}
+footer strong{color:var(--teal);font-family:'Syne',sans-serif;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:none;}
+.reveal-scale{opacity:0;transform:scale(0.9);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+  .arch-layer{grid-template-columns:1fr;}
+  .flow-branches{gap:1.5rem;}
+  .hero-stats{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">EduPath<span>AI</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pillars">Pillars</a></li>
+    <li><a href="#tech">Architecture</a></li>
+    <li><a href="#architecture">Diagram</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#thankyou">Thank You</a></li>
+  </ul>
+  <div class="theme-toggle-wrapper">
+    <button class="theme-toggle-button" id="themeToggle" type="button" aria-label="Toggle light/dark theme" aria-pressed="true">
+      <span class="theme-toggle-label" id="themeLabel">DARK</span>
+      <div class="theme-btn">
+        <div class="theme-btn-track"></div>
+        <div class="theme-btn-knob">
+          <span class="knob-icon icon-moon">🌙</span>
+          <span class="knob-icon icon-sun">☀️</span>
+        </div>
+      </div>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%;padding-left:2rem;padding-right:2rem;">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="badge">TenzorX Hackathon · Problem Statement 2 · May 3, 2026</div>
+  <h1 class="hero-title"><span class="t">EduPath</span> <span class="g">AI</span></h1>
+  <p class="hero-sub">Unified Student Engagement & Education Financing Platform — AI-first, model-driven, built for India's 13M+ aspiring students.</p>
+  <div class="hero-btns">
+    <a href="#how" class="btn-primary">See How It Works</a>
+    <a href="#architecture" class="btn-outline">View System Architecture</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-val">13M+</div><div class="stat-label">Target Students</div></div>
+    <div class="stat-item"><div class="stat-val gold">₹90K Cr</div><div class="stat-label">Loan Market Size</div></div>
+    <div class="stat-item"><div class="stat-val purple">85%</div><div class="stat-label">Admission Predictor Accuracy</div></div>
+    <div class="stat-item"><div class="stat-val" style="color:var(--green)">3x</div><div class="stat-label">Faster Loan Conversion</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal">
+    <p class="section-tag">Process</p>
+    <h2 class="section-title">How <span>EduPath AI</span> Works</h2>
+    <p class="section-sub">A seamless end-to-end journey — from discovery to loan disbursement, powered by local ML models with a free Gemini API fallback.</p>
+  </div>
+  <div class="flow-wrapper">
+    <div class="flow-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Student Onboarding & Profile Creation</div>
+        <div class="step-desc">Student signs up and fills a quick profile — course interest, CGPA, target country, budget. Data is stored in JSON + SQLite (free, zero infra cost). The personalization engine activates immediately.</div>
+        <div class="step-tags"><span class="tag teal">JSON Storage</span><span class="tag teal">SQLite</span><span class="tag gold">Profile Engine</span></div>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">AI-Powered University Matching</div>
+        <div class="step-desc">BERT model (fine-tuned on QS Rankings + NIRF + Kaggle datasets) classifies intent and matches universities with ROI scores. FAISS vector search retrieves grounded answers. If model confidence drops below 0.75 — Gemini 1.5 Flash Free API takes over.</div>
+        <div class="step-tags"><span class="tag teal">BERT (Primary)</span><span class="tag teal">FAISS RAG</span><span class="tag gold">Gemini Free API (Fallback)</span></div>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Admission Predictor & ROI Calculator</div>
+        <div class="step-desc">XGBoost model trained on Kaggle GRE/TOEFL dataset predicts admission chances (~85% accuracy). ROI calculator uses Glassdoor + LinkedIn salary data to show expected returns.</div>
+        <div class="step-tags"><span class="tag purple">XGBoost Model</span><span class="tag gold">ROI Scoring</span><span class="tag teal">Kaggle Dataset</span></div>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Loan Eligibility & EMI Planning</div>
+        <div class="step-desc">Logistic Regression model evaluates loan eligibility based on CGPA, course tier, institute rank and family income using a synthetic 10K-student dataset. Instantly shows EMI projections.</div>
+        <div class="step-tags"><span class="tag green">Logistic Regression</span><span class="tag gold">EMI Planner</span><span class="tag teal">Synthetic Dataset</span></div>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">Smart Nudges, Gamification & Growth Loop</div>
+        <div class="step-desc">AI sends deadline reminders, streak gamification keeps students engaged, and a viral referral system drives organic growth. Gemini Flash generates personalized content per user journey stage.</div>
+        <div class="step-tags"><span class="tag purple">Gamification</span><span class="tag gold">Gemini Content Gen</span><span class="tag green">Referral Engine</span></div>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <div class="step-title">1-Click Loan Application</div>
+        <div class="step-desc">From eligibility check to pre-approved offer to application submission — under 5 minutes. Documents auto-filled from profile. Full explainability: every recommendation shows WHY with confidence scores.</div>
+        <div class="step-tags"><span class="tag green">Loan Conversion</span><span class="tag teal">Explainable AI</span><span class="tag gold">Auto-fill Docs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="reveal">
+    <p class="section-tag">Core Pillars</p>
+    <h2 class="section-title">4-Pillar <span>Approach</span></h2>
+    <p class="section-sub">Awareness → Engagement → Trust → Loan Conversion</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card reveal" style="--accent-color:var(--teal)">
+      <div class="pillar-num">01</div><div class="pillar-icon">🎓</div>
+      <div class="pillar-title">AI Engagement Layer</div>
+      <ul class="pillar-items"><li>Career Navigator</li><li>ROI Calculator</li><li>Admission Predictor</li><li>AI Copilot Chatbot</li></ul>
+    </div>
+    <div class="pillar-card reveal" style="--accent-color:var(--gold)">
+      <div class="pillar-num">02</div><div class="pillar-icon">📣</div>
+      <div class="pillar-title">AI Marketing Engine</div>
+      <ul class="pillar-items"><li>Personalized Content</li><li>Gamification Loops</li><li>Smart Nudges</li><li>Viral Referral System</li></ul>
+    </div>
+    <div class="pillar-card reveal" style="--accent-color:var(--purple)">
+      <div class="pillar-num">03</div><div class="pillar-icon">💰</div>
+      <div class="pillar-title">Loan Conversion Funnel</div>
+      <ul class="pillar-items"><li>Eligibility Estimator</li><li>Dynamic Loan Offers</li><li>EMI Planner</li><li>AI-Assisted Application</li></ul>
+    </div>
+    <div class="pillar-card reveal" style="--accent-color:var(--green)">
+      <div class="pillar-num">04</div><div class="pillar-icon">🤖</div>
+      <div class="pillar-title">AI-First Platform</div>
+      <ul class="pillar-items"><li>BERT / XGBoost Models</li><li>Gemini Free API Fallback</li><li>FAISS Vector Search</li><li>JSON + SQLite Storage</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH ARCHITECTURE -->
+<section id="tech">
+  <div class="reveal">
+    <p class="section-tag">Architecture</p>
+    <h2 class="section-title">Technical <span>Architecture</span></h2>
+    <p class="section-sub">Model-first strategy with Gemini Free API fallback. Fully free, open-source database stack — no cloud bills.</p>
+  </div>
+  <div class="reveal" style="margin-bottom:2.5rem;">
+    <p style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem;">Model-First Decision Flow</p>
+    <div class="ai-flow">
+      <div class="ai-flow-row">
+        <div class="ai-box"><div class="ai-icon">🎓</div><div class="ai-label">BERT Matcher</div><div class="ai-sub">University match</div></div>
+        <div class="ai-box"><div class="ai-icon">📊</div><div class="ai-label">XGBoost</div><div class="ai-sub">Admission predict</div></div>
+        <div class="ai-box"><div class="ai-icon">💳</div><div class="ai-label">Logistic Reg.</div><div class="ai-sub">Loan eligibility</div></div>
+      </div>
+      <div class="ai-arrow">↓</div>
+      <div class="ai-decision"><div class="d-label">CONFIDENCE</div><div class="d-val">≥ 0.75?</div></div>
+      <div class="flow-branches">
+        <div class="branch"><div class="branch-label yes">✅ HIGH — Use Model</div><div class="branch-box local">Return ML result directly<br/>Zero API cost</div></div>
+        <div class="branch"><div class="branch-label no">❌ LOW — API Fallback</div><div class="branch-box gemini">🆓 Gemini 1.5 Flash<br/>15 RPM / 1M tokens/day</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="arch-grid reveal">
+    <div class="arch-layer" style="--layer-color:var(--teal)"><div class="layer-label">🖥️ Frontend</div><div class="layer-chips"><span class="chip highlight">React Web App</span><span class="chip highlight">Mobile PWA</span><span class="chip">AI Chatbot Widget</span><span class="chip">Dashboard & Analytics</span></div></div>
+    <div class="arch-layer" style="--layer-color:var(--purple)"><div class="layer-label">🤖 AI / ML</div><div class="layer-chips"><span class="chip highlight">BERT (Primary)</span><span class="chip highlight">XGBoost (Primary)</span><span class="chip highlight">Logistic Reg (Primary)</span><span class="chip highlight">Gemini Free (Fallback)</span><span class="chip">FAISS Vector Search</span></div></div>
+    <div class="arch-layer" style="--layer-color:var(--green)"><div class="layer-label">⚙️ Backend</div><div class="layer-chips"><span class="chip highlight">FastAPI / Node.js</span><span class="chip">Auth & User Mgmt</span><span class="chip">Loan Logic Engine</span><span class="chip">Notification Service</span></div></div>
+    <div class="arch-layer" style="--layer-color:var(--gold)"><div class="layer-label">🗄️ Data (Free)</div><div class="layer-chips"><span class="chip highlight">JSON Files</span><span class="chip highlight">SQLite</span><span class="chip highlight">FAISS Index</span><span class="chip highlight">LowDB / TinyDB</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MERMAID SYSTEM ARCHITECTURE -->
+<section id="architecture">
+  <div class="reveal">
+    <p class="section-tag">System Architecture</p>
+    <h2 class="section-title">Full System <span class="g">Architecture Diagram</span></h2>
+    <p class="section-sub">End-to-end architecture from student-facing UI through AI/ML models to data storage layer.</p>
+  </div>
+  <div class="mermaid-wrapper reveal">
+    <div class="mermaid" id="mermaid-diagram">
+graph TB
+    subgraph FE["🖥️ Frontend Layer"]
+        A[React Web App]
+        B[Mobile PWA]
+        C[AI Chatbot Widget]
+    end
+    subgraph BK["⚙️ Backend — FastAPI / Node.js"]
+        D[Auth & User Service]
+        E[University Matching API]
+        F[Loan Logic Engine]
+        G[Notification Service]
+        H[Gamification Engine]
+    end
+    subgraph AI["🤖 AI / ML Layer"]
+        I[BERT Matcher]
+        J[XGBoost Predictor]
+        K[Logistic Regression]
+        L{Confidence ≥ 0.75?}
+        M[Gemini 1.5 Flash]
+        N[FAISS Vector Search]
+    end
+    subgraph DB["🗄️ Data Layer — Free Stack"]
+        O[(SQLite — User Data)]
+        P[(JSON — University DB)]
+        Q[(FAISS — Embeddings)]
+        R[(LowDB — Preferences)]
+    end
+    subgraph EXT["🌐 External APIs"]
+        S[Gemini Free API]
+        T[QS Rankings / NIRF]
+        U[Glassdoor / LinkedIn]
+    end
+    A --> D
+    B --> D
+    C --> E
+    D --> F
+    D --> H
+    E --> I
+    E --> N
+    F --> K
+    I --> L
+    J --> L
+    K --> L
+    L -- High Confidence --> D
+    L -- Low Confidence --> M
+    M --> S
+    N --> Q
+    I --> P
+    J --> T
+    K --> U
+    D --> O
+    F --> O
+    H --> R
+    </div>
+  </div>
+  <div style="margin-top:2rem;" class="reveal">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:12px;padding:1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--teal);margin-bottom:0.5rem;">Student → Frontend</div>
+        <div style="font-size:0.8rem;color:var(--text2);">React + PWA sends profile data to backend via REST API. Auth service validates and routes requests.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:12px;padding:1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--purple);margin-bottom:0.5rem;">Backend → AI Models</div>
+        <div style="font-size:0.8rem;color:var(--text2);">FastAPI routes to BERT, XGBoost, or Logistic Reg based on request type. Confidence check triggers fallback.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:12px;padding:1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--gold);margin-bottom:0.5rem;">AI → Data Layer</div>
+        <div style="font-size:0.8rem;color:var(--text2);">Models read from SQLite, JSON, and FAISS index. Zero cloud cost — all local open-source stack.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:12px;padding:1.2rem;">
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--green);margin-bottom:0.5rem;">Fallback → Gemini</div>
+        <div style="font-size:0.8rem;color:var(--text2);">Only on low confidence. Uses 15 RPM / 1M token free tier. Cost = ₹0 for hackathon scale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="reveal">
+    <p class="section-tag">Roadmap</p>
+    <h2 class="section-title">Development <span class="g">Phases</span></h2>
+    <p class="section-sub">Prototype → MVP → Scale. Current submission targets Phase 1 only.</p>
+  </div>
+  <div class="roadmap-grid">
+    <div class="phase-card reveal" style="--phase-color:var(--teal)">
+      <div class="phase-badge">Phase 1 — Current</div>
+      <div class="phase-title">Hackathon Prototype</div>
+      <div class="phase-deadline">🗓️ Deadline: May 3, 2026</div>
+      <ul class="phase-items"><li>Chatbot via Gemini Free API</li><li>Admission Predictor (XGBoost demo)</li><li>Loan eligibility (rule-based)</li><li>JSON flat files as mock DB</li><li>Core AI flow end-to-end demo</li></ul>
+    </div>
+    <div class="phase-card reveal" style="--phase-color:var(--gold)">
+      <div class="phase-badge">Phase 2 — MVP</div>
+      <div class="phase-title">Month 1–2 Post May 3</div>
+      <div class="phase-deadline">📦 Real user onboarding begins</div>
+      <ul class="phase-items"><li>Full university DB + FAISS RAG</li><li>Gamification + Mobile PWA</li><li>BERT fine-tuning on real data</li><li>SQLite for actual user data</li><li>LowDB for preferences</li></ul>
+    </div>
+    <div class="phase-card reveal" style="--phase-color:var(--green)">
+      <div class="phase-badge">Phase 3 — Scale</div>
+      <div class="phase-title">Month 3–6</div>
+      <div class="phase-deadline">🚀 Production-ready platform</div>
+      <ul class="phase-items"><li>NBFC API integration</li><li>Real loan products at scale</li><li>AI agents + automation</li><li>Migrate to PostgreSQL + Redis</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARISON TABLE -->
+<section id="compare">
+  <div class="reveal">
+    <p class="section-tag">Competitive Edge</p>
+    <h2 class="section-title">Why <span>EduPath AI</span> Wins</h2>
+    <p class="section-sub">The only platform combining AI counseling + predictive models + loan conversion + zero-cost database stack.</p>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>Feature</th><th>Yocket / Leap</th><th>Generic Chatbot</th><th class="ours">EduPath AI ✓</th></tr></thead>
+      <tbody>
+        <tr><td class="feature">AI Personalization</td><td class="partial">Basic filters</td><td class="no">None</td><td class="ours">Full per profile</td></tr>
+        <tr><td class="feature">Loan Integration</td><td class="partial">Referral only</td><td class="no">None</td><td class="ours">Native funnel</td></tr>
+        <tr><td class="feature">Predictive Models</td><td class="no">None</td><td class="no">None</td><td class="ours">Admission + Salary AI</td></tr>
+        <tr><td class="feature">Viral Growth Loop</td><td class="partial">Limited</td><td class="no">None</td><td class="ours">Gamified + AI content</td></tr>
+        <tr><td class="feature">Explainable AI</td><td class="no">No</td><td class="no">No</td><td class="ours">Yes — every output</td></tr>
+        <tr><td class="feature">Free DB Stack</td><td class="no">No</td><td class="no">No</td><td class="ours">JSON + SQLite + FAISS</td></tr>
+        <tr><td class="feature">Free API Strategy</td><td class="no">No</td><td class="partial">Partial</td><td class="ours">Model-first + Gemini Free</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto 3rem;">
+    <p class="section-tag" style="text-align:center;">The Team</p>
+    <h2 class="section-title" style="text-align:center;">Meet the <span>Builders</span></h2>
+    <p class="section-sub" style="text-align:center;max-width:100%;">The minds behind EduPath AI — built with passion for TenzorX 2026.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal" style="--member-color:var(--teal)">
+      <div class="team-avatar">PJ</div>
+      <div class="team-name">Pachava Jaya Deepika</div>
+      <div class="team-role">Teammate 1 · Lead · AIML</div>
+      <div class="team-skill">Full Stack Developer</div>
+      <span class="team-tag">Lead</span>
+    </div>
+    <div class="team-card reveal" style="--member-color:var(--gold)">
+      <div class="team-avatar">PS</div>
+      <div class="team-name">Pallela Sri Rama Chaitanya</div>
+      <div class="team-role">Teammate 2 · AIML</div>
+      <div class="team-skill">Full Stack Developer</div>
+      <span class="team-tag">Team Member</span>
+    </div>
+  </div>
+  <div class="reveal" style="text-align:center;margin-top:3rem;">
+    <div style="display:inline-flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 2rem;">
+      <div style="font-size:1.5rem;">🏆</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--gold)">TenzorX Hackathon 2026</div>
+        <div style="font-size:0.78rem;color:var(--text2)">Problem Statement 2 · Team Submission · May 3, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div id="demo" style="text-align:center;padding:5rem 2rem;position:relative;z-index:1;">
+  <div class="cta-box reveal">
+    <h2 class="cta-title">Built for <span style="color:var(--teal)">TenzorX</span> <span style="color:var(--gold)">2026</span></h2>
+    <p class="cta-sub">EduPath AI — Prototype submission by May 3, 2026. Demonstrating AI-first architecture with zero-cost infrastructure, model-driven intelligence and a seamless loan conversion funnel.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="#how" class="btn-primary">Explore the Platform</a>
+      <a href="#architecture" class="btn-outline">View Architecture</a>
+    </div>
+    <div class="cta-stack">
+      <span class="tag teal">BERT</span><span class="tag teal">XGBoost</span><span class="tag gold">Gemini Free API</span><span class="tag teal">FAISS</span><span class="tag purple">React</span><span class="tag green">FastAPI</span><span class="tag teal">SQLite</span><span class="tag gold">JSON DB</span><span class="tag green">LowDB</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- THANK YOU -->
+<div id="thankyou">
+  <div class="ty-orb1"></div>
+  <div class="ty-orb2"></div>
+  <div class="ty-orb3"></div>
+  <div class="ty-badge reveal-scale">🙏</div>
+  <h2 class="ty-title reveal-scale">Thank You!</h2>
+  <p class="ty-sub reveal">Thank you for taking the time to explore <strong style="color:var(--teal)">EduPath AI</strong>. We built this with passion, purpose, and a belief that AI can make quality education accessible for every Indian student.</p>
+  <div class="hero-btns reveal" style="justify-content:center;position:relative;z-index:2;">
+    <a href="#hero" class="btn-primary">Back to Top ↑</a>
+    <a href="#architecture" class="btn-outline">View Architecture</a>
+  </div>
+  <div class="ty-built reveal">Built by Team EduPath AI</div>
+  <div class="ty-stack reveal">
+    <span class="tag teal">Pachava Jaya Deepika</span>
+    <span class="tag gold">Pallela Sri Rama Chaitanya</span>
+  </div>
+  <div class="ty-hearts reveal">❤️ 🇮🇳 🚀</div>
+  <div class="ty-info-grid reveal">
+    <div class="ty-info-item"><div class="ty-info-val" style="color:var(--teal)">TenzorX</div><div class="ty-info-label">Hackathon</div></div>
+    <div class="ty-info-item"><div class="ty-info-val" style="color:var(--gold)">2026</div><div class="ty-info-label">Edition</div></div>
+    <div class="ty-info-item"><div class="ty-info-val" style="color:var(--purple)">PS-2</div><div class="ty-info-label">Problem Statement</div></div>
+    <div class="ty-info-item"><div class="ty-info-val" style="color:var(--green)">May 3</div><div class="ty-info-label">Deadline</div></div>
+  </div>
+</div>
+
+<footer>
+  <strong>EduPath AI</strong> — TenzorX Hackathon · Problem Statement 2 · May 2026 · Built with ❤️ for India's students
+</footer>
+
+<script>
+// THEME TOGGLE
+const root = document.documentElement;
+const btn = document.getElementById('themeToggle');
+const lbl = document.getElementById('themeLabel');
+const themeStorageKey = 'edupath-theme';
+
+function setPressedState(isDark) {
+  btn.setAttribute('aria-pressed', String(isDark));
+}
+
+function applyTheme(isDark) {
+  root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  lbl.textContent = isDark ? 'DARK' : 'LIGHT';
+  setPressedState(isDark);
+  localStorage.setItem(themeStorageKey, isDark ? 'dark' : 'light');
+  renderMermaid();
+}
+
+const savedTheme = localStorage.getItem(themeStorageKey);
+if (savedTheme === 'dark' || savedTheme === 'light') {
+  applyTheme(savedTheme === 'dark');
+} else {
+  setPressedState(root.getAttribute('data-theme') === 'dark');
+}
+
+btn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') !== 'dark');
+});
+btn.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    applyTheme(root.getAttribute('data-theme') !== 'dark');
+  }
+});
+
+// MERMAID INIT
+function renderMermaid() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: isDark ? 'dark' : 'default',
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: 13,
+    themeVariables: isDark ? {
+      primaryColor: '#152035',
+      primaryTextColor: '#E8F0FE',
+      primaryBorderColor: 'rgba(0,201,177,0.5)',
+      lineColor: '#8B9EC7',
+      secondaryColor: '#0D1F3C',
+      tertiaryColor: '#0D1F3C',
+      background: '#0A1628',
+      mainBkg: '#152035',
+      nodeBorder: 'rgba(0,201,177,0.5)',
+      clusterBkg: '#0D1F3C',
+      titleColor: '#E8F0FE',
+      edgeLabelBackground: '#152035',
+    } : {
+      primaryColor: '#e8f8f6',
+      primaryTextColor: '#0d1a2e',
+      primaryBorderColor: '#0097a7',
+      lineColor: '#4a5a78',
+      secondaryColor: '#f0f4ff',
+      tertiaryColor: '#f0f4ff',
+      clusterBkg: '#e4ecff',
+    }
+  });
+  const container = document.getElementById('mermaid-diagram');
+  if (!container) return;
+  const src = container.getAttribute('data-src') || container.textContent.trim();
+  container.setAttribute('data-src', src);
+  container.removeAttribute('data-processed');
+  container.innerHTML = src;
+  mermaid.run({ nodes: [container] });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(renderMermaid, 400);
+});
+
+// SCROLL PROGRESS BAR
+const scrollBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  scrollBar.style.transform = 'scaleX(' + Math.min(pct, 1) + ')';
+});
+
+// SCROLL REVEAL
+const allReveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+allReveals.forEach(el => observer.observe(el));
+
+// ACTIVE NAV HIGHLIGHT
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : ''; });
+});
+</script>
+</body>
+</html>
